@@ -20,6 +20,7 @@ tex_pkg <- c(
     "ec",  
     "environ",  
     "epstopdf-pkg",  
+    "etoolbox",
     "float",  
     "geometry",  
     "graphics",  
