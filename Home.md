@@ -1,3 +1,9 @@
-Welcome to the DQAstats wiki!
+# Welcome to the DQAstats wiki!
 
-* [Installation](https://github.com/miracum/dqa-dqastats/wiki/Installation)
+* [Background](https://github.com/miracum/dqa-dqastats/wiki/Background) 
+* [Installation](https://github.com/miracum/dqa-dqastats/wiki/Installation) 
+* [Conformance](https://github.com/miracum/dqa-dqastats/wiki/Conformance) 
+* [Completeness](https://github.com/miracum/dqa-dqastats/wiki/Completeness) 
+* [Plausibility](https://github.com/miracum/dqa-dqastats/wiki/Plausibility) 
+* [Descriptive Results](https://github.com/miracum/dqa-dqastats/wiki/Descriptive) 
+* [MDR](https://github.com/miracum/dqa-dqastats/wiki/MDR) 
