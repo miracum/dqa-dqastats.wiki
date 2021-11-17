@@ -21,13 +21,13 @@ The following steps are required to configure the DQA-tool for testing a new dat
 2. Fill the folder with life:
 
     + Create the file `MDR/mdr.csv` for your database(s) to be tested:
-      - Please see the [MDR-manual](https://github.com/miracum/dqa-dqastats/wiki/MDR) for further information.
-      - Please also find the [minimum required column-names](https://github.com/miracum/dqa-dqastats/wiki/MDR#required-mdr-elements) there.
+      - Please see the [MDR-manual](https://github.com/miracum/dqa-dqastats/wiki/MDR) for further detailed information.
+      - Please also find the [minimum required MDR-fields (= CSV-file column-names)](https://github.com/miracum/dqa-dqastats/wiki/MDR#mdr-minimum-set-of.required-mdr-fields) there.
     + Copy/Paste the [RMD](https://github.com/miracum/dqa-dqastats/tree/master/inst/demo_data/utilities/RMD) folder to your 'utilities'-folder and customize the report template [`RMD/DQA_report.Rmd`](https://github.com/miracum/dqa-dqastats/blob/master/inst/demo_data/utilities/RMD/DQA_report.Rmd), if necessary.
     + If wanting to test SQL-databases, define the SQL-statements for each data element to be tested and store them as key-value-pairs to a single JSON file inside the `SQL`-folder.
       - The JSON-file must be named according to the pattern `SQL_{...}.JSON`, where `{...}` is the respective 'source_system_name' of the database also used in the `mdr.csv`.
       - The 'keys' for each data element in the JSON-file must match the respective 'key' from the `mdr.csv`.
-      - :bulb: For convenience, you can build you own [python scripts](https://gitlab.miracum.org/miracum/dqa/miracumdqa/-/blob/feat_new_coreds_python/inst/application/_utilities/SQL/create_i2b2.py) to create this 'SQL' JSON-files.
+      - :bulb: For convenience, you can build your own [python scripts](https://gitlab.miracum.org/miracum/dqa/miracumdqa/-/blob/feat_new_coreds_python/inst/application/_utilities/SQL/create_i2b2.py) to create this 'SQL' JSON-files.
 
 3. In order, to launch the DQA-tool with your customized 'utilities'-folder, simply provide this information to the repective argument when starting the tool:
 
