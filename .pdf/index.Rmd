@@ -1,0 +1,39 @@
+---
+title: "DQAstats - Documentation"
+date: "`r format(Sys.Date(), '%d-%m-%Y')`"
+output:
+  bookdown::pdf_document2:
+    latex_engine: xelatex # better unicode support
+    keep_tex: true
+    fig_caption: true
+    number_sections: true
+    highlight: zenburn
+    extra_dependencies: ["float"]
+editor_options:
+  chunk_output_type: console
+---
+
+\newpage
+
+```{r child='../Installation.md'}
+```
+
+\newpage
+
+```{r child='../Background.md'}
+```
+
+\newpage
+
+```{r child='../MDR.md'}
+```
+
+\newpage
+
+```{r child='../Add_Datasets.md'}
+```
+
+\newpage
+
+```{r child='../Publications.md'}
+```

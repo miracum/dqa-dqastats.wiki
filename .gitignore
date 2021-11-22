@@ -1,0 +1,13 @@
+/*
+/*/*
+
+!.gitignore
+!*.Rproj
+!*.md
+!*.Rmd
+!.pdf/
+
+.Rproj.user
+.Rhistory
+.RData
+.Ruserdata

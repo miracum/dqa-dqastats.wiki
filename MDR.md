@@ -2,11 +2,12 @@
 
 The metadata repository (MDR) is the core part of the `DQAstats` R-package and therefore receives its own section within this documentation. 
 
-Using this MDR, the DQA-tool can be configured to test the data quality of datasets that are stored in either CSV files or SQL-databases. 
+Using this MDR, the DQA tool can be configured to test the data quality of datasets that are held in either CSV files or SQL-databases. 
 
 Currently supported input data formats / databases are: 
-* CSV files (via R package [`data.table`](https://cran.r-project.org/package=data.table))  
-* PostgreSQL (via R package [`RPostgres`](https://cran.r-project.org/package=RPostgres))  
+
+* CSV files (via R package [`data.table`](https://cran.r-project.org/package=data.table))
+* PostgreSQL (via R package [`RPostgres`](https://cran.r-project.org/package=RPostgres))
 * ORACLE (via R package [`RJDBC`](https://cran.r-project.org/package=RJDBC))
 
 By default, the MDR itself is stored in a CSV file --> meaning: **the CSV file is the MDR**.
@@ -14,7 +15,7 @@ Each column of the CSV table is a specific *MDR field* and each row is an entry 
 
 The MDR allows the definition of a set of data elements for multiple databases (with databases being either CSV-files or SQL-based databases). This allows for comparing the data quality of this set of data elements between two databases, regardless of their 'data format'. 
 
-The concepts of how the connection of the DQA-tool to the MDR works in detail are described in our publication ["Linking a Consortium-Wide Data Quality Assessment Tool with the MIRACUM Metadata Repository"](https://www.thieme-connect.com/products/ejournals/html/10.1055/s-0041-1733847#N68292).
+The concepts of how the connection of the DQA tool to the MDR works in detail are described in our publication ["Linking a Consortium-Wide Data Quality Assessment Tool with the MIRACUM Metadata Repository"](https://www.thieme-connect.com/products/ejournals/html/10.1055/s-0041-1733847#N68292).
 
 ## MDR: Overview
 
@@ -30,7 +31,7 @@ The following table gives an overview over the available MDR fields and their pu
 | source_variable_name | The name of the data element in the *source system* database (e.g. the column names in a CSV table or database table). |
 | source_table_name | The name of the table, in which the data element is stored in the *source system* databse (the filename in case of CSV files or the table name in case of databases). |
 | source_system_name | The name of the *source system* database from which the data element originates. It has to uniquely identify one specific data system and, in the case of analyzing SQL databases, the value needs to correspond with the filename suffix of the JSON files containing the SQL statements for the data elements of the respective data system (please refer to [MDR: SQL statements](#mdr-sql-statements) for further details).|
-| source_system_type | The type of the data system. For supported *system types* please refer to [Use the DQA tool](#using-the-dqa-tools). |
+| source_system_type | The type of the data system. For supported *system types* please refer to [Use the DQA tool](#using-the-DQA tools). |
 | constraints       | A JSON object, describing the allowed values for the corresponding data element. |
 | filter            ||
 | data_map          ||
@@ -59,45 +60,98 @@ For a seamless functioning of the DQA tool, the following [MDR fields](#mdr-over
 
 | variable_type | Description | Constraint  |
 |---------------|-------------|-------------|
-| integer / float | The possible variable types for continuous variables are 'integer' and 'float'. | range:<br>* min <br>* max |
-| enumerated | Discrete variables with *a limited number of categories* (appx. < 20-25) should be referenced as 'enumerated' in order to get frequency counts for the respective categories. <br><br>*A limited number of categories* is not further specified. However, the creation of a 'value_set' for a large number of categories does not seem feasible. Instead, the variable type 'string' should be chosen which allows the testing of constraints by using regular expressions. | value_set |
-| string | Discrete variables with a large number of categories or where the testing for a specific value set does not seem feasible can be referenced as the variable type 'string'. | regex |
-| datetime | The data type for datetime variables. | N/A (<= today by default) |
+| integer / float | The possible variable types for continuous variables are 'integer' and 'float'. <br><br>Constraints are to be defined using a single-key JSON-object with the key "range" and its value being another JSON-object containing the keys "min", "max" and "unit" (see [Example 1](#value-constraints-range) below). | range: min, max, unit |
+| enumerated | Discrete variables with *a limited number of categories* (appx. < 20-25) should be referenced as 'enumerated' in order to get frequency counts for the respective categories. <br><br>*A limited number of categories* is not further specified. However, the creation of a 'value_set' for a large number of categories does not seem feasible. Instead, the variable type 'string' should be chosen which allows the testing of constraints by using regular expressions.<br><br>Constraints are to be defined using a JSON-object with the key "value_set" and its value being a string with the allowed values separated by "," (comma) (see [Example 2](#value-constraints-value-set) below).| value_set |
+| string | Discrete variables with a large number of categories or where the testing for a specific value set does not seem feasible can be referenced as the variable type 'string'. <br><br>Constraints are to be defined using a JSON-object with the key "regex" and its value being a string with the respective regular expression (see [Example 3](#value-constraints-regex) below). | regex |
+| datetime | The data type for datetime variables. | N/A (testing '<= today' by default) |
 
+In general, the definition of value constraints is optional - the tool technically works without a constraint being defined for each data element in the MDR-field 'constraints'.
+
+### Value Constraints: 'range'
+
+Constraints of data elements with the variable type 'integer' / 'float' are to be defined as follows:
+
+```json
+{
+    "range": {
+        "min": 0,
+        "max": 120,
+        "unit": "years"
+    }
+}
+```
+
+> Notice, that the 'unit' value is currently only *informative* and displayed along with the data quality results.  
+No value-transformations are performed between the values of a certain data element from different databases. This must be done beforehand when defining the SQL statements for this certain data element.
+
+### Value Constraints: 'value_set'
+
+Constraints of data elements with the variable type 'enumerated' are to be defined as follows:
+
+```json
+// value-set of a data element with the allowed values A-G
+{
+    "value_set": "A, B, C, D, E, F, G"
+}
+```
+
+### Value Constraints: 'regex'
+
+Constraints of data elements with the variable type 'string' are to be defined as follows:
+
+```json
+// regular expression to test the formatting of OPS procedure codes
+{
+    "regex": "^([[:digit:]]{1})(\\-)?([[:digit:]]{2})([[:lower:]]{1}|([[:digit:]]{1}))((\\.)?([[:alnum:]]){1,2})?$"
+}
+```
+
+:bulb: For convenience, you can build your own [python scripts]https://gitlab.miracum.org/miracum/dqa/miracumdqa/-/blob/feat_new_coreds_python/inst/application/_utilities/MDR/constraints.py) to write these constraints to the `mdr.csv`.
 
 ## MDR: SQL Statements 
 
-### Introduction
+### Organizing SQL Statements
 
-When testing SQL-databases with the DQA-tool, it is necessary for the tool to find the corresponding SQL-statement for each database and data element. The mapping between the information of the MDR regarding a set of data elements and the corresponding set of SQL statements is done via the value of the MDR-field 'source_system_name'.
+When testing SQL-databases with the DQA tool, it is necessary for the tool to find the corresponding SQL statements for the data elements of each database. The mapping between the information of the MDR regarding a set of data elements and the corresponding set of SQL statements is done via the value of the MDR-field 'source_system_name' in the following manner:
 
-For each data element to be tested by the DQA-tool, an SQL statement needs to be defined. For each database, the set of SQL statements is then stored as key-value-pairs in one single JSON file inside the `SQL`-folder.
+- For each data element to be tested by the DQA tool, an SQL statement needs to be defined. For each database, the set of SQL statements is then stored as key-value-pairs in one single JSON file inside the `SQL`-folder.
 
-It is important here, that the filename of JSON-file contains the 'source_system_name' according to the pattern `SQL_{...}.JSON`, where `{...}` is the respective 'source_system_name' of the database also used in the `mdr.csv` (to ensure the correct mapping, as described above).
+  + For each set of SQL statements belonging to the data elements of a database it is very important that the filename of the JSON-file contains the 'source_system_name' according to the pattern `SQL_{...}.JSON`, where `{...}` is the respective 'source_system_name' of the database which also used in the `mdr.csv` (to ensure the correct mapping, as described above).
 
-The 'keys' for each data element in the JSON-file must match the respective 'key'-value from the `mdr.csv`.
+    ```bash
+    Example:  
+    If the 'source_system_name' is i2b2, the JSON file
+    containing the SQL-statements needs to be named  
+
+    > `SQL/SQL_i2b2.JSON`  
+
+    to be correctly identified by the DQA tool as the
+    SQL-containing JSON file for the 'i2b2'-database.
+    ```
+
+- Each of the 'keys' inside the JSON-file corresponds to one data element of the database. It must match the respective 'key'-value from the `mdr.csv`.
 
 :bulb: For convenience, you can build your own [python scripts](https://gitlab.miracum.org/miracum/dqa/miracumdqa/-/blob/feat_new_coreds_python/inst/application/_utilities/SQL/create_i2b2.py) to create this 'SQL' JSON-files.
 
 ### Formatting of SQL Statements
 
-The SQL statements needed to incorporate the data to the DQA-tool do not follow a special syntax, however, some rules must be followed for a correct functioning:
+Two rules must be followed for defining the SQL statements in order to ensure a correct functioning of the DQA tool:
 
-1) 2 Columns; column naming
+1) SQL statements must return a two column-table with  
+    - one column being the data element to test
+    - the second column being a corresponding key, which sets the data element into a meaningful context (i.e. patient ID, encounter ID, ...)
 
+    ```sql
+    SELECT
+      patient_num AS \"Patienten-Identifikator\",
+      birth_date::date AS AS \"Geburtsdatum\"
+    FROM
+      i2b2miracum.patient_dimension
+    ```
 
-```bash
-# Example:
+2) Rename columns of the SQL table for each data element according to the values specified in the respective MDR-fields 'variable_name'
+   - please refer to the description in [MDR overview](#mdr-overview) for further information
 
-# if the 'source_system_name' is i2b2,
-# the JSON file containing the SQL-statements need to be named
-
-# `SQL/SQL_i2b2.JSON`
-
-# to be correctly identified by the DQA-tool.
-```
-
-Inside this JSON-file, the SQL-statements for each data element are organized in 'key' - 'value' - pairs, where each 'key' is the corresponding value from the 'key'-column of the MDR and the value is the SQL-statement to be executed on the database.
 
 ## MDR: Plausibility Relations
 

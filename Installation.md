@@ -1,6 +1,6 @@
 # Installation
 
-In order to use this tool you need a working LaTeX-installation that is properly connected with R. We highly recommend to install the R-package [`tinytex`](https://yihui.org/tinytex/) and additionally required packages, as outlined below.
+In order to use this tool you need a working LaTeX-installation, which is properly connected with R. We highly recommend to install the R-package [`tinytex`](https://yihui.org/tinytex/) and additionally required packages, as outlined below.
 
 ```r
 install.packages("tinytex")
@@ -72,7 +72,12 @@ remotes::install_github("miracum/dqa-dqastats")
 
 ```r
 install.packages("remotes")
-remotes::install_url("https://gitlab.miracum.org/miracum/dqa/dqagui/-/archive/master/dqagui-master.zip")
+remotes::install_url(
+    paste0(
+        "https://gitlab.miracum.org/miracum/dqa/dqagui/",
+        "-/archive/master/dqagui-master.zip"
+    )
+)
 ```
 ## Using Docker
 

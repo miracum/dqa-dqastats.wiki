@@ -22,7 +22,7 @@ The following steps are required to configure the DQA-tool for testing a new dat
 
     + Create the file `MDR/mdr.csv` for your database(s) to be tested:
       - Please see the [MDR-manual](https://github.com/miracum/dqa-dqastats/wiki/MDR) for further detailed information.
-      - Please also find the [minimum required MDR-fields (= CSV-file column-names)](https://github.com/miracum/dqa-dqastats/wiki/MDR#mdr-minimum-set-of.required-mdr-fields) there.
+      - Please also find the [minimum required MDR-fields (= CSV-file column-names)](https://github.com/miracum/dqa-dqastats/wiki/MDR#mdr-minimum-set-of-required-mdr-fields) there.
     + Copy/Paste the [RMD](https://github.com/miracum/dqa-dqastats/tree/master/inst/demo_data/utilities/RMD) folder to your 'utilities'-folder and customize the report template [`RMD/DQA_report.Rmd`](https://github.com/miracum/dqa-dqastats/blob/master/inst/demo_data/utilities/RMD/DQA_report.Rmd), if necessary.
     + If wanting to test SQL-databases, define the SQL-statements for each data element to be tested and store them as key-value-pairs to a single JSON file inside the `SQL`-folder.
       - The JSON-file must be named according to the pattern `SQL_{...}.JSON`, where `{...}` is the respective 'source_system_name' of the database also used in the `mdr.csv`.
@@ -45,10 +45,10 @@ The following steps are required to configure the DQA-tool for testing a new dat
 
     # Execute the DQA and generate a PDF report:
     results <- DQAstats::dqa(
-    source_system_name = "exampleCSV_source",
-    target_system_name = "exampleCSV_target",
-    utils_path = utils_path,
-    mdr_filename = "mdr_example_data.csv",
-    output_dir = "output/"
+      source_system_name = "exampleCSV_source",
+      target_system_name = "exampleCSV_target",
+      utils_path = utils_path,
+      mdr_filename = "mdr_example_data.csv",
+      output_dir = "output/"
     )
     ```
