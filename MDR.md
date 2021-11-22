@@ -48,7 +48,7 @@ For a seamless functioning of the DQA tool, the following [MDR fields](#mdr-over
 * variable_type
 * variable_name
 * source_variable_name
-* source_variable_type
+* source_table_name
 * source_system_name
 * source_system_type
 * key
@@ -106,7 +106,7 @@ Constraints of data elements with the variable type 'string' are to be defined a
 }
 ```
 
-:bulb: For convenience, you can build your own [python scripts]https://gitlab.miracum.org/miracum/dqa/miracumdqa/-/blob/feat_new_coreds_python/inst/application/_utilities/MDR/constraints.py) to write these constraints to the `mdr.csv`.
+:bulb: For convenience, you can build your own [python scripts](https://gitlab.miracum.org/miracum/dqa/miracumdqa/-/blob/feat_new_coreds_python/inst/application/_utilities/MDR/constraints.py) to write these constraints to the `mdr.csv`.
 
 ## MDR: SQL Statements 
 
@@ -144,7 +144,7 @@ Two rules must be followed for defining the SQL statements in order to ensure a 
     ```sql
     SELECT
       patient_num AS \"Patienten-Identifikator\",
-      birth_date::date AS AS \"Geburtsdatum\"
+      birth_date::date AS \"Geburtsdatum\"
     FROM
       i2b2miracum.patient_dimension
     ```
