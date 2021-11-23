@@ -65,7 +65,11 @@ For a seamless functioning of the DQA tool, the following [MDR fields](#mdr-over
 | string | Discrete variables with a large number of categories or where the testing for a specific value set does not seem feasible can be referenced as the variable type 'string'. <br><br>Constraints are to be defined using a JSON-object with the key "regex" and its value being a string with the respective regular expression (see [Example 3](#value-constraints-regex) below). | regex |
 | datetime | The data type for datetime variables. | N/A (testing '<= today' by default) |
 
-In general, the definition of value constraints is optional - the tool technically works without a constraint being defined for each data element in the MDR-field 'constraints'.
+In general, the definition of value constraints is optional - the tool technically works without a constraint being defined for each data element in the MDR-field 'constraints'. 
+
+More detail on the topic 'constraints' for performing value conformance checks can be found in the [background section](https://github.com/miracum/dqa-dqastats/wiki/Background#conformance) of this documentation.
+
+Details on the implementation of these conformance checks into the DQA tool can be found in [our publication](https://www.thieme-connect.com/products/ejournals/html/10.1055/s-0041-1733847#N68228).
 
 ### Value Constraints: 'range'
 
@@ -155,9 +159,16 @@ Two rules must be followed for defining the SQL statements in order to ensure a 
 
 ## MDR: Plausibility Relations
 
-If a plausibility check is defined in the MDR and all required data elements are available for the respective data system(s), the plausibility check is automatically evaluated by the DQA tool. 
-
-Plausibility statements can be defined in the MDR using JSON objects.
+If a plausibility check is defined for a data element in the MDR and all required data elements are available for the respective data system(s), the plausibility check is automatically evaluated by the DQA tool. 
+Similar to the implementation of 'Constraints', 'Plausibility statements' must be defined in the MDR using JSON objects.
 
 Currently, two types of plausibility statements can be defined to be used with the DQA tool: *uniqueness plausibility* and *atemporal plausibility* statements.  
 An exemplary plausibility statement for each type is provided with the [appendix section of our publication](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8387126/#idm140383474314288title).
+
+### Uniqueness Plausibility
+
+
+### Atemporal Plausibility
+
+
+:bulb: For convenience, you can build your own [python scripts](https://gitlab.miracum.org/miracum/dqa/miracumdqa/-/blob/feat_new_coreds_python/inst/application/_utilities/MDR/plausibilities.py) to write these plausibilities to the `mdr.csv`.

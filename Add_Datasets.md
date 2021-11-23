@@ -1,4 +1,4 @@
-# Configuration of New Dataset
+# Configuration of New Datasets
 
 The following steps are required to configure the DQA-tool for testing a new dataset:
 
