@@ -4,10 +4,7 @@ WORK IN PROGRESS
 
 * [Installation](https://github.com/miracum/dqa-dqastats/wiki/Installation) 
 * [Usage](https://github.com/miracum/dqa-dqastats/wiki/Usage)
-* [Background](https://github.com/miracum/dqa-dqastats/wiki/Background)  
-  + [Conformance](https://github.com/miracum/dqa-dqastats/wiki/Background#conformance) 
-  + [Completeness](https://github.com/miracum/dqa-dqastats/wiki/Background#completeness) 
-  + [Plausibility](https://github.com/miracum/dqa-dqastats/wiki/Background#plausibility) 
+* [Background](https://github.com/miracum/dqa-dqastats/wiki/Background)
 * [Report](https://github.com/miracum/dqa-dqastats/wiki/Results) 
   + [Descriptive Results](https://github.com/miracum/dqa-dqastats/wiki/Descriptive_Results) 
   + [Plausibility Results](https://github.com/miracum/dqa-dqastats/wiki/Plausibility_Results)
