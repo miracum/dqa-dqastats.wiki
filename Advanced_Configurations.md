@@ -14,7 +14,7 @@ DIZutils::set_env_vars(
 )
 ```
 
-## Testing Subsets by Time Constraints
+## Testing Subsets by Time Restrictions
 
 As a feature of this tool, we have implemented a possibility to only test a subset of the whole database by filtering the data using database timestamp columns. On the one hand, this can drastically shorten the analysis time and on the other hand it allows to test databases that would not fit into memory. 
 
@@ -54,7 +54,7 @@ WHERE TYPE = 'Encounter')
 AS r_intermediate ) r1;
 ```
 
-In the DQA tool, the part 'AS r_intermediate' of the subselect will then be replaced with the time constraints the DQA tool was parameterized with in the following manner:
+In the DQA tool, the part 'AS r_intermediate' of the subselect will then be replaced with the time restrictions the DQA tool was parameterized with in the following manner:
 
 ```r
 restricting_date_var <- rv$mdr[

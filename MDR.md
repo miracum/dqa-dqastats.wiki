@@ -156,7 +156,7 @@ Two rules must be followed for defining the SQL statements in order to ensure a 
 2) Rename columns of the SQL table for each data element according to the values specified in the respective MDR-fields 'variable_name'
    - please refer to the description in [MDR overview](#mdr-overview) for further information
   
-:bulb: The DQA tool is able to perform analyses on a subset of the whole dataset by filtering the data using datetime constraints. More on detail on this feature can be found in the [Advanced Configurations - Testing Subsets by Time Constraints](https://github.com/miracum/dqa-dqastats/wiki/Advanced_Configurations#testing-subsets-by-time-constraints) section.
+:bulb: The DQA tool is able to perform analyses on a subset of the whole dataset by filtering the data using datetime restrictions. More on detail on this feature can be found in the [Advanced Configurations - Testing Subsets by Time restrictions](https://github.com/miracum/dqa-dqastats/wiki/Advanced_Configurations#testing-subsets-by-time-restrictions) section.
 
 
 ## MDR: Plausibility Relations
