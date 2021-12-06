@@ -27,7 +27,7 @@ The following table gives an overview over the available MDR fields and their pu
 | definition        | A (longer) description of the data element. Line breaks ('\\n') are allowed. |
 | variable_type     | The data type of the data element. |
 | variable_name     | The DQA tool's internal (machine processable) variable name. Internally, corresponding data elements across different systems are renamed with this variable_name, which should not contain spaces or special characters other than underscores "\_". |
-| key               | A unique DQA tool-specific identifier key, which is used to  <br>*  compare data elements across different systems  <br>* load corresponding SQL statements from a JSON file, if the data source is a database (please refer to the section [MDR: SQL statements](#mdr-sql-statements) for further information) |
+| key               | A unique DQA tool-specific identifier key, which is used to  <br>-  compare data elements across different systems  <br>- load corresponding SQL statements from a JSON file, if the data source is a database (please refer to the section [MDR: SQL statements](#mdr-sql-statements) for further information)  |
 | source_variable_name | The name of the data element in the *source system* database (e.g. the column names in a CSV table or database table). |
 | source_table_name | The name of the table, in which the data element is stored in the *source system* databse (the filename in case of CSV files or the table name in case of databases). |
 | source_system_name | The name of the *source system* database from which the data element originates. It has to uniquely identify one specific data system and, in the case of analyzing SQL databases, the value needs to correspond with the filename suffix of the JSON files containing the SQL statements for the data elements of the respective data system (please refer to [MDR: SQL statements](#mdr-sql-statements) for further details).|
@@ -67,7 +67,7 @@ For a seamless functioning of the DQA tool, the following [MDR fields](#mdr-over
 
 In general, the definition of value constraints is optional - the tool technically works without a constraint being defined for each data element in the MDR-field 'constraints'. 
 
-More detail on the topic 'constraints' for performing value conformance checks can be found in the [background section](https://github.com/miracum/dqa-dqastats/wiki/Background#conformance) of this documentation.
+More detail on the topic 'constraints' for performing value conformance checks can be found in the [background section](https://github.com/miracum/dqa-dqastats/wiki/Background) of this documentation.
 
 Details on the implementation of these conformance checks into the DQA tool can be found in [our publication](https://www.thieme-connect.com/products/ejournals/html/10.1055/s-0041-1733847#N68228).
 
@@ -155,11 +155,15 @@ Two rules must be followed for defining the SQL statements in order to ensure a 
 
 2) Rename columns of the SQL table for each data element according to the values specified in the respective MDR-fields 'variable_name'
    - please refer to the description in [MDR overview](#mdr-overview) for further information
+  
+:bulb: The DQA tool is able to perform analyses on a subset of the whole dataset by filtering the data using datetime constraints. More on detail on this feature can be found in the [Advanced Configurations - Testing Subsets by Time Constraints](https://github.com/miracum/dqa-dqastats/wiki/Advanced_Configurations#testing-subsets-by-time-constraints) section.
 
 
 ## MDR: Plausibility Relations
 
-If a plausibility check is defined for a data element in the MDR and all required data elements are available for the respective data system(s), the plausibility check is automatically evaluated by the DQA tool. 
+With plausibility relations, the values of a variable are set into context of another variable. In order to enable the DQA tool to carry out such tests, a JSON-notation was developed for defining such plausibility statements and to have them evaluated automatically by the DQA tool.
+
+If a plausibility check is defined for a data element in the MDR and all required data elements are available for the respective database(s), the plausibility check is automatically evaluated by the DQA tool. 
 Similar to the implementation of 'Constraints', 'Plausibility statements' must be defined in the MDR using JSON objects.
 
 Currently, two types of plausibility statements can be defined to be used with the DQA tool: *uniqueness plausibility* and *atemporal plausibility* statements.  
@@ -167,8 +171,58 @@ An exemplary plausibility statement for each type is provided with the [appendix
 
 ### Uniqueness Plausibility
 
+The template form for a uniqueness plausibility statement is a follows:
+
+```json
+{
+  "uniqueness": {
+    "variable2": {
+      "name": "Arbitrary Item Name 1",
+      "description": "Description 1: With each distinct value of variable1,\
+      only one value of variable2 may be associated."
+    }
+  }
+}
+```
+
+The first *key* of the JSON-object indicates, that it is a "uniqueness" plausibility statement definition. 
+The *keys* of the second level (here only 1) are the internal DQA tool variable names (MDR field 'variable_name') that create the context of the data element to be evaluated.
+
+In order to have this statement evaluated correctly by the DQA tool it has to be placed in the MDR field 'plausibility_relation' of the dataelement with the 'variable_name' = "variable2".
+
 
 ### Atemporal Plausibility
+
+The template form for a atemporal plausibility statement is a follows:
+
+```json
+{
+  "atemporal": {
+    "code1": {
+      "name": "Arbitrary Item Name 1",
+      "description": "Values 80-89 of dataelement 'code1' are \
+      only allowed for entries with variable1 = A",
+      "filter": {
+        "database1": "^8[0-9]"
+      },
+      "join_crit": "variable2",
+      "constraints": {
+        "value_set": {
+          "database1": "A"
+        }
+      }
+    }
+  }
+}
+```
+
+The first *key* of the JSON-object indicates, that it is a "atemporal" plausibility statement definition. 
+The *keys* of the second level (here only 1) are the internal DQA tool variable names (MDR field 'variable_name') that create the context of the data element to be evaluated.
+
+For each of these context variable names, the JSON *keys* provided must be defined. The 'filter'-*key* is optional, and needs to be defined when only a subset of the values present in the variable 'code1' are required for the plausibility relation.
+The 'constraints' can be used to apply value conformance checks on the filtered results.
+
+To understand the 'join_crit'-*key*, one needs to be aware of the two-column data structure of the dataelements inside the DQA tool (also see above [Formatting of SQL Statements](#formatting-of-sql-statements)). If there is no table available hodling both columns 'code1' and 'variable1', the 'join_crit'-*key* can be used as an intermediate step for connecting / joining these tables. However, therefore a two-column table with 'code1' and 'variable2' and another table with the mappings between 'variable1' and 'variable2' need to be present in the DQA tool.
 
 
 :bulb: For convenience, you can build your own [python scripts](https://gitlab.miracum.org/miracum/dqa/miracumdqa/-/blob/feat_new_coreds_python/inst/application/_utilities/MDR/plausibilities.py) to write these plausibilities to the `mdr.csv`.

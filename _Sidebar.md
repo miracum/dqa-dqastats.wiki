@@ -9,6 +9,5 @@
 * [MDR](https://github.com/miracum/dqa-dqastats/wiki/MDR) 
 * [Configuration to new dataset](https://github.com/miracum/dqa-dqastats/wiki/Add_Datasets)
 * [Advanced Configurations](https://github.com/miracum/dqa-dqastats/wiki/Advanced_Configurations) 
-* [A word on filtering data by time restrictions](https://github.com/miracum/dqa-dqastats/wiki/Time_Restrictions) 
 * [Limitations](https://github.com/miracum/dqa-dqastats/wiki/Limitations) 
 * [Publications](https://github.com/miracum/dqa-dqastats/wiki/Publications) 
