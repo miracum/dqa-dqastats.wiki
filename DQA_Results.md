@@ -1,4 +1,4 @@
-# Results
+# DQA Results
 
 The results of the DQA output are organized in several sections, which will be introduced in the following. 
 
@@ -45,3 +45,5 @@ Similar to the completeness checks, these numbers are also compared automaticall
 The *plausibility results* are organized in the same manner als the *descriptive results* only for the plausibility statements (if they were defined in the MDR). 
 
 ## Missings
+
+The *missings section* is basically a table, which provides the absolute and relative missings of each dataelement, again with results of the source and target databases presented side by side for better comparison. 

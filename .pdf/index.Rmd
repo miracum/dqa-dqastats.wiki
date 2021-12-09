@@ -20,7 +20,17 @@ editor_options:
 
 \newpage
 
+```{r child='../Getting_started.md'}
+```
+
+\newpage
+
 ```{r child='../Background.md'}
+```
+
+\newpage
+
+```{r child='../DQA_Results.md'}
 ```
 
 \newpage
@@ -31,6 +41,11 @@ editor_options:
 \newpage
 
 ```{r child='../Add_Datasets.md'}
+```
+
+\newpage
+
+```{r child='../Advanced_Configurations.md'}
 ```
 
 \newpage
