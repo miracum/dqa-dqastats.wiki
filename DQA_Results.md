@@ -40,6 +40,8 @@ It is indicated clearly, if the checks were **passed** or **failed** according t
 If the status is **failed**, the values that are not conform with the rules are also displayed. 
 Similar to the completeness checks, these numbers are also compared automatically between both databases and displayed at the beginning of the report with the 'Value Conformance Checks (Verification)'.
 
+:bulb: If the analyzed database is an SQL database, the SQL statement for retrieving the data for the respective dataelement can be accessed by clicking a button, which shows up on the *descriptive results* page.
+
 ## Plausibility Results
 
 The *plausibility results* are organized in the same manner als the *descriptive results* only for the plausibility statements (if they were defined in the MDR). 
