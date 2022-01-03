@@ -29,6 +29,43 @@ By default, database timestamp columns are connected using temporal views.
 However, this works only when the column specified in the MDR field 'restricting_date_var' is present in the same table, which is specified in the MDR field 'source_system_table' for the respective dataelement.
 If this is not the case, or your SQL statements to query the dataelements are too complex, it is highly recommended to connect timestamp columns with the second approach using subselect modifications (see below).
 
+Otherwise, you could define the SQL statement in a manner that allows to create the temporal view by the use of a timestamp column from another table. This can be achieved by using a JOIN statement and modifying the 'source_table_name' field in the MDR. The following example aims to clarify this process:
+
+```sql
+-- In the i2b2 database, the dataelement 'birth_date' is only available
+-- in the table 'patient_dimension':
+SELECT
+    patient_num,
+    birth_date::date
+FROM
+    i2b2.patient_dimension;
+```
+
+```sql
+-- However, this table does not contain any information on the admission dates
+-- of the respective patients. Hence, to filter the data by admission dates,
+-- we need information on the admission start date, which, however, is
+-- available from another table, e.g. 'visit_dimension'.
+
+-- To be able to apply the DQA tool time restrictions to 'birth_date', the
+-- corresponding SQL statement needs to be defined as follows:
+SELECT
+    mn.patient_num,
+    jn.birth_date::date
+FROM
+    i2b2.visit_dimension AS mn
+JOIN
+    i2b2.patient_dimension AS jn
+    ON mn.patient_num = jn.patient_num;
+```
+
+Finally, to make thinks working, the MDR entries for the dataelement 'birth_date' in the i2b2 database need to be changed as follows: 
+
+* source_system_table --> "i2b2miracum.patient_dimension"
+* restricting_date_var --> "start_date"
+
+This allows the DQA tool to create a temporal view for the dataelement 'birth_date' using the 'start_date' from the table 'visit_dimension'.
+
 ### Using Database Timestamps: 2) Subselect-Modifications
 
 To use subset modifications for connecting database timestamp columns, a more sophisticated formatting of the SQL statements is necessary. However, this approach comes with more flexibility, e.g. when the timestamp column for filtering your dataelement is not in the same table as the dataelement and therefore needs to be joined from another table inside the database.
