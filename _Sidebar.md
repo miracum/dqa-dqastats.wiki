@@ -5,4 +5,5 @@
 * [MDR](https://github.com/miracum/dqa-dqastats/wiki/MDR) 
 * [Configuration to new dataset](https://github.com/miracum/dqa-dqastats/wiki/Add_Datasets)
 * [Advanced Configurations](https://github.com/miracum/dqa-dqastats/wiki/Advanced_Configurations) 
+* [Deployment](https://github.com/miracum/dqa-dqastats/wiki/Deployment) 
 * [Publications](https://github.com/miracum/dqa-dqastats/wiki/Publications) 
