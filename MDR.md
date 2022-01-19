@@ -93,9 +93,9 @@ No value-transformations are performed between the values of a certain data elem
 Constraints of data elements with the variable type 'enumerated' are to be defined as follows:
 
 ```json
-// value-set of a data element with the allowed values A-G
+// value-set of a data element: array with the allowed values A-G
 {
-    "value_set": "A, B, C, D, E, F, G"
+    "value_set": ["A", "B", "C", "D", "E", "F", "G"]
 }
 ```
 
