@@ -2,6 +2,7 @@
 
 - [Deployment of the DQA Tool](#deployment-of-the-dqa-tool)
   - [Docker](#docker)
+    - [Advanced dockerized usage](#advanced-dockerized-usage)
   - [Kubernetes](#kubernetes)
     - [Background](#background)
     - [How to use](#how-to-use)
@@ -9,7 +10,34 @@
 
 ## Docker
 
+You can test the package without needing to install anything except docker. To try out the package follow these instructions:
 
+1. Make sure you have [docker](https://docs.docker.com/get-docker/) installed
+2. Clone this repo
+
+    ```bash
+    git clone https://gitlab.miracum.org/miracum/dqa/dqastats.git dqastats
+    cd dqastats
+    ```
+
+3. Run the containerized setup using
+
+    ```bash
+    docker-compose -f ./docker/docker-compose.yml up
+    ```
+
+4. Go to `./docker/output/` and see the created report.
+
+### Advanced dockerized usage
+
+If you want to use your own docker-compose and .env file(s) you can do this simply by using them in this command:
+
+```bash
+docker-compose \
+  -f docker-compose_miracum.yml \
+  --env-file ../dqastats.env \
+  up --build
+```
 
 ## Kubernetes
 
