@@ -3,6 +3,7 @@
 - [Deployment of the DQA Tool](#deployment-of-the-dqa-tool)
   - [Docker](#docker)
     - [Advanced dockerized usage](#advanced-dockerized-usage)
+    - [Debugging](#debugging)
   - [Kubernetes](#kubernetes)
     - [Background](#background)
     - [How to use](#how-to-use)
@@ -37,6 +38,33 @@ docker-compose \
   -f docker-compose_miracum.yml \
   --env-file ../dqastats.env \
   up --build
+```
+
+### Debugging
+
+Maybe these snippets might be helpful to debug if something goes wrong:
+
+```bash
+## Open an console inside the container:
+docker run -it ghcr.io/miracum/dqastats:latest //bin//bash
+
+## Installed R packages are stored in:
+## "/usr/local/lib/R/site-library" and
+## "/usr/local/lib/R/library"
+```
+
+```r
+## Run example data:
+Sys.setenv("EXAMPLECSV_SOURCE_PATH" = system.file("demo_data", package = "DQAstats"));
+Sys.setenv("EXAMPLECSV_TARGET_PATH" = system.file("demo_data", package = "DQAstats"));
+tmp <- DQAstats::dqa(
+                     source_system_name = "exampleCSV_source",
+                     target_system_name = "exampleCSV_target",
+                     utils_path = "/usr/local/lib/R/site-library/DQAstats/demo_data/utilities",
+                     mdr_filename = "mdr_example_data.csv",
+                     output_dir = "/data/output",
+                     logfile_dir = "/data/logs"
+                     )
 ```
 
 ## Kubernetes
