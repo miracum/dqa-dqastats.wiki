@@ -1,5 +1,7 @@
 # Configuration of New Datasets
 
+A tutorial that demonstrates in detail the necessary steps for applying `DQAstats` to the publicly available SHIP-dataset is provided [here](https://github.com/kapsner/DQAstats2ship-dataset).
+
 The following steps are required to configure the DQA-tool for testing a new dataset:
 
 1. Define a so-called 'utilities'-folder, which contains all the configuration files, specific for your dataset.
