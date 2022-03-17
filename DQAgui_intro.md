@@ -2,6 +2,13 @@
 
 :bulb: To spin up the container, see the instructions within the [Deployment](https://github.com/miracum/dqa-dqastats/wiki/Deployment) section.
 
+- [DQAgui Intro](#dqagui-intro)
+  - [The start page](#the-start-page)
+  - [Loading the MDR](#loading-the-mdr)
+  - [Setup the connections to the datasets](#setup-the-connections-to-the-datasets)
+  - [Start the analysis](#start-the-analysis)
+  - [The results](#the-results)
+
 ## The start page
 
 The first page after loading or resetting the DQA Tool looks something like this:
