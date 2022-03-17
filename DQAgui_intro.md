@@ -1,6 +1,6 @@
 # DQAgui Intro
 
-:bulb: To spin up the container, see the instructions within the [Deployment](./Deployment.md) section.
+:bulb: To spin up the container, see the instructions within the [Deployment](https://github.com/miracum/dqa-dqastats/wiki/Deployment) section.
 
 ## The start page
 
@@ -10,11 +10,15 @@ The first page after loading or resetting the DQA Tool looks something like this
 
 ---
 
+## Loading the MDR
+
 Like the displayed message says, start configuring the DQA tool in the first step by loading the MDR on the config tab:
 
 ![Load the Meta Data Repository (MDR)](./img/load_mdr.png)
 
 ---
+
+## Setup the connections to the datasets
 
 After loading the MDR, the connection/path to the data must be specified:
 
@@ -30,12 +34,16 @@ After loading the MDR, the connection/path to the data must be specified:
 
 ---
 
+## Start the analysis
+
 ![Start the analysis](./img/config_tab_start_analysis.png)
 
 1. Select "**undefined**" as sitename.
 2. Before starting the analysis, additional (optional) settings like "time filtering" or subsetting the data elements to analyize can be adjusted. Finally, start the analysis by clicking on "**Load data**".
 
 ---
+
+## The results
 
 :tada: All results are displayed on the dashboard:
 

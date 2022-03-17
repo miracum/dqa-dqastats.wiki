@@ -52,7 +52,7 @@ You can test the package without needing to install anything except docker. To t
    docker-compose up -d
    ```
 
-4. Access the GUI under [`localhost:3839`](http://localhost:3839/). For a quick intro into the GUI using the Demo Data, see the [DQAgui Intro](./DQAgui_intro.md).
+4. Access the GUI under [`localhost:3839`](http://localhost:3839/). For a quick intro into the GUI using the Demo Data, see the [DQAgui Intro](https://github.com/miracum/dqa-dqastats/wiki/DQAgui_intro).
 
 5. To stop, run
 
