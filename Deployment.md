@@ -2,6 +2,8 @@
 
 - [Deployment of the DQA Tool](#deployment-of-the-dqa-tool)
   - [Docker](#docker)
+    - [DQAstats (Command line version of the DQA Tool)](#dqastats-command-line-version-of-the-dqa-tool)
+    - [DQAgui (Browser based GUI version of the DQA Tool)](#dqagui-browser-based-gui-version-of-the-dqa-tool)
     - [Advanced dockerized usage](#advanced-dockerized-usage)
     - [Debugging](#debugging)
   - [Kubernetes](#kubernetes)
@@ -11,23 +13,53 @@
 
 ## Docker
 
+### DQAstats (Command line version of the DQA Tool)
+
 You can test the package without needing to install anything except docker. To try out the package follow these instructions:
 
 1. Make sure you have [docker](https://docs.docker.com/get-docker/) installed
-2. Clone this repo
+2. Clone the `DQAstats` repo:
 
-    ```bash
-    git clone https://gitlab.miracum.org/miracum/dqa/dqastats.git dqastats
-    cd dqastats
-    ```
+   ```bash
+   git clone https://gitlab.miracum.org/miracum/dqa/dqastats.git dqastats
+   cd dqastats
+   ```
 
 3. Run the containerized setup using
 
-    ```bash
-    docker-compose -f ./docker/docker-compose.yml up
-    ```
+   ```bash
+   docker-compose -f ./docker/docker-compose.yml up
+   ```
 
 4. Go to `./docker/output/` and see the created report.
+
+### DQAgui (Browser based GUI version of the DQA Tool)
+
+You can test the package without needing to install anything except docker. To try out the package follow these instructions:
+
+1. Make sure you have [docker](https://docs.docker.com/get-docker/) installed
+2. Clone the `DQAgui` repo:
+
+   <!-- git clone https://gitlab.miracum.org/miracum/dqa/dqagui.git dqagui -->
+   ```bash
+   git clone --depth 1 -b development --single-branch https://gitlab.miracum.org/miracum/dqa/dqagui.git dqagui
+   cd dqagui/docker
+   ```
+
+3. Run the containerized setup using
+
+   ```bash
+   docker-compose up -d
+   ```
+
+4. Access the GUI under [`localhost:3839`](http://localhost:3839/). For a quick intro into the GUI using the Demo Data, see the [DQAgui Intro](./DQAgui_intro.md).
+
+5. To stop, run
+
+   ```bash
+   docker-compose down
+   cd ../..
+   ```
 
 ### Advanced dockerized usage
 

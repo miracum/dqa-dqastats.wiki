@@ -11,3 +11,9 @@
 .Rhistory
 .RData
 .Ruserdata
+
+!/img/
+/img/*
+!/img/*.png
+!/img/img.pptx
+
