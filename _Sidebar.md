@@ -7,4 +7,5 @@
 * [Tutorial](https://github.com/miracum/dqa-dqastats/wiki/Tutorial) 
 * [Advanced Configurations](https://github.com/miracum/dqa-dqastats/wiki/Advanced_Configurations) 
 * [Deployment](https://github.com/miracum/dqa-dqastats/wiki/Deployment) 
+* [DQAgui Tutorial](https://github.com/miracum/dqa-dqastats/wiki/DQAgui_intro) 
 * [Publications](https://github.com/miracum/dqa-dqastats/wiki/Publications) 
