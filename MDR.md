@@ -77,16 +77,30 @@ Constraints of data elements with the variable type 'integer' / 'float' are to b
 
 ```json
 {
-    "range": {
-        "min": 0,
-        "max": 120,
-        "unit": "years"
-    }
+  "range": {
+    "min": 0,
+    "max": 120,
+    "unit": "years"
+  }
 }
 ```
 
 > Notice, that the 'unit' value is currently only *informative* and displayed along with the data quality results.  
 No value-transformations are performed between the values of a certain data element from different databases. This must be done beforehand when defining the SQL statements for this certain data element.
+
+### Value Constraints: 'datetime'
+
+Constraints of data elements with the variable type 'datetime' are to be defined as follows:
+
+```json
+{
+  "datetime": {
+    "min": "1950-01-01",
+    "max": "1989-12-31",
+    "format": "%d.%m.%Y"
+  }
+}
+```
 
 ### Value Constraints: 'value_set'
 
@@ -95,7 +109,7 @@ Constraints of data elements with the variable type 'enumerated' are to be defin
 ```json
 // value-set of a data element: array with the allowed values A-G
 {
-    "value_set": ["A", "B", "C", "D", "E", "F", "G"]
+  "value_set": ["A", "B", "C", "D", "E", "F", "G"]
 }
 ```
 
@@ -106,7 +120,7 @@ Constraints of data elements with the variable type 'string' are to be defined a
 ```json
 // regular expression to test the formatting of OPS procedure codes
 {
-    "regex": "^([[:digit:]]{1})(\\-)?([[:digit:]]{2})([[:lower:]]{1}|([[:digit:]]{1}))((\\.)?([[:alnum:]]){1,2})?$"
+  "regex": "^([[:digit:]]{1})(\\-)?([[:digit:]]{2})([[:lower:]]{1}|([[:digit:]]{1}))((\\.)?([[:alnum:]]){1,2})?$"
 }
 ```
 
