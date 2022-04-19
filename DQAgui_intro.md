@@ -31,7 +31,7 @@ After loading the MDR, the connection/path to the data must be specified:
 
 ![Load the MDR on the config tab](./img/config_tab_source_target_select.png)
 
-![Select the path to the source date](img/config_tab_source_path.png)
+![Select the path to the source date](./img/config_tab_source_path.png)
 
 1. Specify the path to the input data by clicking on the button "**Source Dir**". A window opens where the path to the input folder (!) needs to be specified:
    1.1. Select "**source**" on the left. Now the example files should show up on the right.

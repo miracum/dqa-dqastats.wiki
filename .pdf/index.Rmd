@@ -13,42 +13,62 @@ editor_options:
   chunk_output_type: console
 ---
 
+```{r, setup, include=FALSE}
+knitr::opts_knit$set(root.dir = "/home/user/development/Rpackages/dqa/dqa-dqastats.wiki")
+```
+
+
 \newpage
 
-```{r child='../Installation.md'}
+```{r child='Installation.md'}
 ```
 
 \newpage
 
-```{r child='../Getting_started.md'}
+```{r child='Getting_started.md'}
 ```
 
 \newpage
 
-```{r child='../Background.md'}
+```{r child='Background.md'}
 ```
 
 \newpage
 
-```{r child='../DQA_Results.md'}
+```{r child='DQA_Results.md'}
 ```
 
 \newpage
 
-```{r child='../MDR.md'}
+```{r child='MDR.md'}
 ```
 
 \newpage
 
-```{r child='../Add_Datasets.md'}
+```{r child='Add_Datasets.md'}
 ```
 
 \newpage
 
-```{r child='../Advanced_Configurations.md'}
+```{r child='Tutorial.md'}
 ```
 
 \newpage
 
-```{r child='../Publications.md'}
+```{r child='Advanced_Configurations.md'}
+```
+
+\newpage
+
+```{r child='Deployment.md'}
+```
+
+\newpage
+
+```{r child='DQAgui_intro.md'}
+```
+
+\newpage
+
+```{r child='Publications.md'}
 ```
