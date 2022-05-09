@@ -18,11 +18,13 @@
 <center>
 
 <div class="row">
+    <center>
     <img src="https://github.com/miracum/misc-diztools/blob/main/man/figures/logo.png" width="120" />
     <img src="https://github.com/miracum/misc-dizutils/blob/master/man/figures/logo.png" width="120" />
     <img src="https://github.com/miracum/dqa-dqastats/blob/master/man/figures/logo.png" width="120" />
     <img src="https://github.com/miracum/dqa-dqagui/blob/master/man/figures/logo.png" width="120" />
     <img src="https://github.com/miracum/dqa-miracumdqa/blob/master/man/figures/logo.png" width="120" />
+    </center>
 </div>
 
 
