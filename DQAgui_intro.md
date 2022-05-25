@@ -1,5 +1,12 @@
 # DQAgui Intro
 
+<!---
+### !!! ###
+Hinweis für uns intern: Der Link zu dieser Seite darf nicht angepasst werden, da er im DQAgui Manuskskript hinterlegt ist!
+Im Manuskript hinterlegter Link: https://github.com/miracum/dqa-dqastats/wiki/DQAgui_intro
+### !!! ###
+-->
+
 :bulb: To spin up the container, see the instructions within the [Deployment](https://github.com/miracum/dqa-dqastats/wiki/Deployment) section.
 
 - [DQAgui Intro](#dqagui-intro)
