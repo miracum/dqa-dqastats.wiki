@@ -102,7 +102,7 @@ Constraints of data elements with the variable type 'datetime' are to be defined
 }
 ```
 
-If no constraint is defined in the MDR for 'datetime' variables, a heuristik is checked for 'No future dates allowed', which basically checks if the data element contains datetime-values that are in the future, related to the time of query.
+If no constraint is defined in the MDR for 'datetime' variables, a heuristik is checked for 'No future dates allowed', which basically checks if the data element contains datetime-values that are in the future, related to the date of performing the data quality analysis.
 
 ### Value Constraints: 'value_set'
 
