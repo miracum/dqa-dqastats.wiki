@@ -46,6 +46,8 @@ After loading the MDR, the connection/path to the data must be specified:
 2. Now the path to the source system is set. Repeat the same for the target system by selecting "**exampleCSV_target**"
 3. Also specify the "**Target Dir**" again the same way, like the "Source Dir" before.
 
+💡 This demo data sets are loaded from here: <https://github.com/miracum/dqa-dqastats/tree/master/inst/demo_data>
+
 ---
 
 ## Start the analysis
