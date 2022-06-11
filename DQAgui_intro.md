@@ -43,7 +43,7 @@ After loading the MDR, the connection/path to the data must be specified:
 1. Specify the path to the input data by clicking on the button "**Source Dir**". A window opens where the path to the input folder (!) needs to be specified:
    1.1. Select "**source**" on the left. Now the example files should show up on the right.
    1.2. Confirm the path by clicking "**Select**" at the bottom of the window.
-2. Now the path to the source system is set. Repeat the same for the target system by selecting "**exampleCSV_target**"
+2. Now the path to the source database is set. Repeat the same for the target database by selecting "**exampleCSV_target**"
 3. Also specify the "**Target Dir**" again the same way, like the "Source Dir" before.
 
 💡 This demo data sets are loaded from here: <https://github.com/miracum/dqa-dqastats/tree/master/inst/demo_data>
