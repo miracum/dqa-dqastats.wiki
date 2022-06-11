@@ -26,12 +26,12 @@ The following table gives an overview over the available MDR fields and their pu
 | designation       | The data element's "speaking" term (short). |
 | definition        | A (longer) description of the data element. Line breaks ('\\n') are allowed. |
 | variable_type     | The data type of the data element. |
-| variable_name     | The DQA tool's internal (machine processable) variable name. Internally, corresponding data elements across different systems are renamed with this variable_name, which should not contain spaces or special characters other than underscores "\_". |
-| key               | A unique DQA tool-specific identifier key, which is used to  <br>-  compare data elements across different systems  <br>- load corresponding SQL statements from a JSON file, if the data source is a database (please refer to the section [MDR: SQL statements](#mdr-sql-statements) for further information)  |
-| source_variable_name | The name of the data element in the *source system* database (e.g. the column names in a CSV table or database table). |
-| source_table_name | The name of the table, in which the data element is stored in the *source system* databse (the filename in case of CSV files or the table name in case of databases). |
-| source_system_name | The name of the *source system* database from which the data element originates. It has to uniquely identify one specific data system and, in the case of analyzing SQL databases, the value needs to correspond with the filename suffix of the JSON files containing the SQL statements for the data elements of the respective data system (please refer to [MDR: SQL statements](#mdr-sql-statements) for further details).|
-| source_system_type | The type of the data system. For supported *system types* please refer to [Use the DQA tool](#using-the-DQA tools). |
+| variable_name     | The DQA tool's internal (machine processable) variable name. Internally, corresponding data elements across different databases are renamed with this variable_name, which should not contain spaces or special characters other than underscores "\_". |
+| key               | A unique DQA tool-specific identifier key, which is used to  <br>-  compare data elements across different databases  <br>- load corresponding SQL statements from a JSON file, if the data source is a database (please refer to the section [MDR: SQL statements](#mdr-sql-statements) for further information)  |
+| source_variable_name | The name of the data element in the *database* (e.g. the column names in a CSV table or database table). |
+| source_table_name | The name of the table, in which the data element is stored in the *database* (the filename in case of CSV files or the table name in case of databases). |
+| source_system_name | The name of the database from which the data element originates. It has to uniquely identify one specific database and, in the case of analyzing SQL databases, the value needs to correspond with the filename suffix of the JSON files containing the SQL statements for the data elements of the respective database (please refer to [MDR: SQL statements](#mdr-sql-statements) for further details).|
+| source_system_type | The type of the database. For supported *system types* please refer to [Use the DQA tool](#using-the-DQA tools). |
 | constraints       | A JSON object, describing the allowed values for the corresponding data element. |
 | filter            ||
 | data_map          ||
