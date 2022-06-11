@@ -12,7 +12,7 @@ For each dataelement, a description is provided if defined in the MDR.
 
 ### Metadata
 
-The metadata section summarizes some informative metadata from the MDR, such as the dataelement's variable name and table name in the source system, the variable type, and more.
+The metadata section summarizes some informative metadata from the MDR, such as the dataelement's variable name and table name in the database, the variable type, and more.
 
 ### Completeness Overview
 
