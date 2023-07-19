@@ -113,6 +113,8 @@ sql <- gsub("AS r_intermediate", replace_string, sql_statements[[i]])
 In case the database type is Oracle "AS r_intermediate" will be replaced with "r_intermediate". This is necessary because Oracle is not accepting AS for table aliasing. 
 In order to enable the 'Subselect-Modifications'-functionality for an SQL database, the environment variable `{db_name}_SQLMODIFY = TRUE` must be set.
 
+In case the database type is Oracle, "AS r_intermediate" is replaced with "r_intermediate". This is necessary, because Oracle is not accepting AS for table aliasing.
+
 ## R package `DIZutils`
 
 Generic functions e.g. for logging purposes or database connections of the packages [`DQAstats`](https://gitlab.miracum.org/miracum-dqa/dqastats) and [`DQAgui`](https://gitlab.miracum.org/miracum-dqa/dqagui) have been outsourced to the R package [`DIZutils`](https://cran.r-project.org/web/packages/DIZutils/index.html) in order to be more easily maintained and integrable into other R packages.
