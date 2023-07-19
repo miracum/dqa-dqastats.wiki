@@ -110,7 +110,7 @@ replace_string <- paste0(
 )
 sql <- gsub("AS r_intermediate", replace_string, sql_statements[[i]])
 ```
-
+In case the database type is Oracle "AS r_intermediate" will be replaced with "r_intermediate". This is necessary because Oracle is not accepting AS for table aliasing. 
 In order to enable the 'Subselect-Modifications'-functionality for an SQL database, the environment variable `{db_name}_SQLMODIFY = TRUE` must be set.
 
 ## R package `DIZutils`
