@@ -157,9 +157,10 @@ When testing SQL-databases with the DQA tool, it is necessary for the tool to fi
 
 Two rules must be followed for defining the SQL statements in order to ensure a correct functioning of the DQA tool:
 
-1) SQL statements must return a two column-table with  
+1) SQL statements must return a two column-table, or a two-column table with an additional TIMESTAMP column, with the following structure: 
     - one column being the data element to test
     - the second column being a corresponding key, which sets the data element into a meaningful context (i.e. patient ID, encounter ID, ...)
+    - optional: a column called "TIMESTAMP". This is required if you want to use the difference-check feature. You are free to choose any timestamp present in your data as long as it exists in both the source and target database. If your ETL process involves time-zone conversion, ensure that your SQL reflects this conversion. 
 
     ```sql
     SELECT

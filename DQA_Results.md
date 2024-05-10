@@ -42,10 +42,14 @@ Similar to the completeness checks, these numbers are also compared automaticall
 
 :bulb: If the analyzed database is an SQL database, the SQL statement for retrieving the data for the respective dataelement can be accessed by clicking a button, which shows up on the *descriptive results* page.
 
-## Plausibility Results
+## Plausibility Checks
 
-The *plausibility results* are organized in the same manner als the *descriptive results* only for the plausibility statements (if they were defined in the MDR). 
+The *plausibility checks* are organized in the same manner als the *descriptive results* only for the plausibility statements (if they were defined in the MDR). 
 
-## Missings
+## Completeness Checks
 
-The *missings section* is basically a table, which provides the absolute and relative missings of each dataelement, again with results of the source and target databases presented side by side for better comparison. 
+The *completeness* section is basically a table, which provides the absolute and relative missings of each dataelement, again with results of the source and target databases presented side by side for better comparison. 
+
+## Difference Checks
+
+If a TIMESTAMP column is provided in both the source and target databases, the tool compares the resource counts for each timestamp. If the available resources differ for a given TIMESTAMP, it indicates a potential missing resource in either the source or the target database. In this section, a summary table is provided, displaying the timestamps with differences along with their corresponding counts. This table is included in the PDF report. Additionally, the GUI offers detailed tables presenting information on the affected resources. Furthermore, users have the option to download the difference results as .csv or .rds files for further analysis outside of the DQA Tool.
